@@ -1,2 +1,30 @@
-<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volleyball Blocker — Lera #11</title></head><body style="background:#101a35;color:white;font:16px system-ui;padding:2rem"><h1>Volleyball Blocker — Lera #11</h1><p>Игровая сборка готовится к публикации.</p></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a35">
+<title>Volleyball Blocker — Лера №11</title>
+<style>
+html,body{margin:0;min-height:100%;background:#101a35;color:#fff;font:16px system-ui;display:grid;place-items:center}
+main{max-width:34rem;padding:2rem;text-align:center}h1{line-height:1.05;color:#5de7ff}p{color:#c7d9ee} .bar{height:6px;background:#263d60;border-radius:8px;overflow:hidden}.bar:after{content:"";display:block;width:40%;height:100%;background:#5de7ff;animation:load 1s infinite alternate}@keyframes load{to{width:95%}}
+</style>
+</head>
+<body>
+<main><h1>VOLLEYBALL BLOCKER<br>ЛЕРА · №11</h1><p id="status">Загружаем игру…</p><div class="bar"></div></main>
+<script>
+(async()=>{
+ const status=document.getElementById('status');
+ try{
+  const files=['game.part1.b64','game.part2.b64','game.part3.b64','game.part4.b64'];
+  const pieces=await Promise.all(files.map(async file=>{const r=await fetch(file);if(!r.ok)throw Error('Не удалось загрузить '+file);return (await r.text()).trim()}));
+  const binary=atob(pieces.join(''));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  if(!('DecompressionStream'in window))throw Error('Браузер не поддерживает распаковку игры. Обновите браузер.');
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+ }catch(e){status.textContent='Не удалось запустить игру: '+e.message;console.error(e)}
+})();
+</script>
+</body></html>
