@@ -1,0 +1,19 @@
+ЭТО ПОЛНАЯ СБОРКА LeraCb, НЕ ОБЛЕГЧЁННАЯ ДЕМО-ВЕРСИЯ.
+
+Внутри:
+- LeraCb_visual_contact_fix.html — полный самостоятельный HTML игры со встроенными изображениями арены и моделей.
+- index.html — мобильный загрузчик для GitHub Pages.
+- game.part1.txt ... game.part4.txt — тот же полный HTML, разделённый на 4 части для загрузки через GitHub Pages.
+  Загрузчик склеивает части без сжатия и без DecompressionStream, чтобы не зависеть от поддержки этой функции на iPhone.
+
+ПУБЛИКАЦИЯ:
+1. В корне bylistik/volleyball-blocker заменить index.html.
+2. Загрузить game.part1.txt, game.part2.txt, game.part3.txt, game.part4.txt.
+3. Commit changes в main.
+4. Открыть https://bylistik.github.io/volleyball-blocker/
+
+LeraCb_visual_contact_fix.html можно хранить как резервную копию; GitHub Pages запускает игру через index.html и четыре .txt файла.
+
+Проверка целостности:
+SHA-256 полного HTML: 00c9c3eef96c925971ad8806c5fef559b5b294e5e51a2f91aec01ca974033b8c
+Проверено: склейка четырёх частей побайтно совпадает с полным HTML.
