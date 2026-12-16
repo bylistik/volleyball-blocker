@@ -6,19 +6,19 @@
 <style>
 html,body{margin:0;min-height:100%;background:#07142d;color:#fff;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:grid;place-items:center}
 main{max-width:34rem;padding:2rem;text-align:center}h1{line-height:1.05;color:#5de7ff}p{color:#c7d9ee;overflow-wrap:anywhere}
-</style></head><body><main><h1>LERA CB<br>ЛЕРА · №11</h1><p id="status">Загружаем игру…</p></main>
+</style></head><body><main><h1>VOLLEYBALL ANIME<br>ЛЕРА · №11</h1><p id="status">Загружаем арену и матч…</p></main>
 <script>
 (async()=>{
  const status=document.getElementById('status');
  try{
   const names=['game.part1.txt','game.part2.txt','game.part3.txt','game.part4.txt'];
   const chunks=await Promise.all(names.map(async name=>{
-   const response=await fetch('./'+name+'?v=fullbuild1');
+   const response=await fetch('./'+name+'?v=restoredvisual2');
    if(!response.ok)throw new Error(name+' · HTTP '+response.status);
    return response.text();
   }));
   const html=chunks.join('');
-  if(!html.includes('arenaBg.src')||!html.includes('function drawPlayer'))throw new Error('Файлы игры неполные');
+  if(!html.includes('arenaBg.src')||!html.includes('function drawPlayer')||!html.includes('function attemptContact'))throw new Error('Файлы игры неполные');
   document.open();document.write(html);document.close();
  }catch(error){status.textContent='Не удалось загрузить игру: '+error.message+' Проверьте, что все четыре части находятся рядом с index.html.';console.error(error)}
 })();
